@@ -1,0 +1,914 @@
+{
+ "version": 1,
+ "_doc": "Logical sound names -> bank groups. Entries are exact ids, group prefixes (variants '<group>.NN' are picked automatically) or globs with *. Code asks for logical names only; remap here, or add new banks, without touching code. Order of resolution: alias -> bank id/group -> procedural synth.",
+ "aliases": {
+  "foley.step.cloth": [
+   "fol.cloth_walkrun"
+  ],
+  "foley.step.armor": [
+   "fol.heavyarmor_runwalk",
+   "fol.heavyarmor_runwalk2"
+  ],
+  "foley.step.plastic": [
+   "fol.plastic_walkrun"
+  ],
+  "foley.step.sneak": [
+   "fol.brush_a.sneak"
+  ],
+  "foley.step.heel": [
+   "fol.highheel"
+  ],
+  "impact.glass.light": [
+   "phys.glass.bottle_l"
+  ],
+  "impact.glass.heavy": [
+   "phys.glass.bottle_h"
+  ],
+  "impact.glass": [
+   "phys.glass.*"
+  ],
+  "impact.ceramic.light": [
+   "phys.glass.bottle_l"
+  ],
+  "impact.ceramic.heavy": [
+   "phys.glass.bottle_h"
+  ],
+  "impact.ceramic": [
+   "phys.glass.*"
+  ],
+  "impact.steel.light": [
+   "phys.metal.generic_small_l",
+   "phys.metal.generic_medium_l"
+  ],
+  "impact.steel.heavy": [
+   "phys.metal.generic_medium_h",
+   "phys.metal.generic_large_h"
+  ],
+  "impact.steel": [
+   "phys.metal.generic_*"
+  ],
+  "impact.wood.light": [
+   "phys.wood.crate_l"
+  ],
+  "impact.wood.heavy": [
+   "phys.wood.crate_m"
+  ],
+  "impact.wood": [
+   "phys.wood.crate_l",
+   "phys.wood.crate_m"
+  ],
+  "impact.plastic.light": [
+   "phys.plastic.rubberball"
+  ],
+  "impact.plastic.heavy": [
+   "phys.plastic.plasticcontainer_h"
+  ],
+  "impact.plastic": [
+   "phys.plastic.*"
+  ],
+  "impact.rubber": [
+   "phys.plastic.rubberball"
+  ],
+  "impact.cardboard.light": [
+   "phys.paper.box_small"
+  ],
+  "impact.cardboard.heavy": [
+   "phys.paper.box_large"
+  ],
+  "impact.cardboard": [
+   "phys.paper.box_*"
+  ],
+  "impact.concrete.light": [
+   "phys.stone.concrete_small"
+  ],
+  "impact.concrete.heavy": [
+   "phys.stone.concrete_medium_h"
+  ],
+  "impact.concrete": [
+   "phys.stone.*"
+  ],
+  "impact.tile": [
+   "phys.stone.concrete_small"
+  ],
+  "impact.fabric.light": [
+   "phys.human.cloth_l"
+  ],
+  "impact.fabric.heavy": [
+   "phys.human.cloth_h"
+  ],
+  "impact.fabric": [
+   "phys.human.cloth_*"
+  ],
+  "impact.carpet": [
+   "phys.human.cloth_l"
+  ],
+  "impact.water": [
+   "phys.water.splash_*"
+  ],
+  "impact.body.light": [
+   "phys.human.bodyfall_l"
+  ],
+  "impact.body.heavy": [
+   "phys.human.bodyfall_h"
+  ],
+  "impact.body": [
+   "phys.human.bodyfall_*"
+  ],
+  "impact.obj.bottle": [
+   "phys.glass.bottle_*"
+  ],
+  "impact.obj.drum": [
+   "phys.metal.barrel_*"
+  ],
+  "impact.obj.bucket": [
+   "phys.metal.can_*"
+  ],
+  "impact.obj.wastebin": [
+   "phys.metal.can_l"
+  ],
+  "impact.obj.cans": [
+   "phys.metal.can_*"
+  ],
+  "impact.obj.pipe": [
+   "phys.metal.generic_medium_*"
+  ],
+  "impact.obj.smallcrate": [
+   "phys.wood.crate_*"
+  ],
+  "impact.obj.crate": [
+   "phys.wood.crate_*"
+  ],
+  "impact.obj.chair": [
+   "phys.metal.generic_small_*"
+  ],
+  "impact.obj.shelf": [
+   "phys.metal.sheet_large"
+  ],
+  "impact.obj.table": [
+   "phys.metal.sheet_medium"
+  ],
+  "impact.obj.desk": [
+   "phys.wood.crate_m"
+  ],
+  "impact.obj.backpack": [
+   "phys.human.cloth_*"
+  ],
+  "impact.obj.lunchbox": [
+   "phys.metal.lunchbox_*"
+  ],
+  "scrape.steel": [
+   "amb.abandonedshack.oneshots.metalscrape"
+  ],
+  "scrape.cardboard": [
+   "phys.paper.box_*"
+  ],
+  "door.wood.open": [
+   "door.woodofficesingle_01_open"
+  ],
+  "door.wood.close": [
+   "door.woodofficesingle_01_close"
+  ],
+  "door.wood.broken.open": [
+   "door.woodofficesinglebroken_01_open"
+  ],
+  "door.wood.broken.close": [
+   "door.woodofficesinglebroken_01_close"
+  ],
+  "door.metal.open": [
+   "door.metalindustrialsingle.open",
+   "door.metalheavysingle_01_open"
+  ],
+  "door.metal.close": [
+   "door.metalindustrialsingle.close",
+   "door.metalheavysingle_01_close"
+  ],
+  "door.vault.open": [
+   "door.vault.vaultvertical_01_open",
+   "door.vaultgear_open"
+  ],
+  "door.vault.close": [
+   "door.vault.vaultvertical_01_close",
+   "door.vaultgear_close_stereo"
+  ],
+  "door.elevator.open": [
+   "door.elevatorhotel_open"
+  ],
+  "door.elevator.close": [
+   "door.elevatorhotel_close"
+  ],
+  "door.generic.open": [
+   "door.wood*_open",
+   "door.metal*_open",
+   "door.gate*_open",
+   "door.fence*_open",
+   "door.enclave*_open"
+  ],
+  "door.generic.close": [
+   "door.wood*_close",
+   "door.metal*_close",
+   "door.gate*_close",
+   "door.fence*_close",
+   "door.enclave*_close"
+  ],
+  "container.open": [
+   "door.containers.*open*"
+  ],
+  "container.close": [
+   "door.containers.*close*"
+  ],
+  "door.creak": [
+   "door.woodofficesinglebroken_01_open"
+  ],
+  "combat.swing": [
+   "wpn.swing.*"
+  ],
+  "combat.hit.flesh": [
+   "wpn.flinder.body.head",
+   "wpn.bullet.impact.flesh",
+   "wpn.bullet.impact.newflesh"
+  ],
+  "combat.hit.ranged": [
+   "wpn.bullet.impact.flesh",
+   "wpn.bullet.impact.newflesh"
+  ],
+  "combat.hit.thud": [
+   "phys.human.bodyfall_l"
+  ],
+  "combat.cripple": [
+   "wpn.cripple.head"
+  ],
+  "combat.bleed": [
+   "wpn.flinder.body.bloodspout"
+  ],
+  "combat.whiz": [
+   "wpn.bullet.whiz"
+  ],
+  "combat.explosion": [
+   "wpn.explosion.grenade.frag.*"
+  ],
+  "combat.flashbang": [
+   "wpn.explosion.grenade.flashbang"
+  ],
+  "combat.flare": [
+   "wpn.flare.impact"
+  ],
+  "combat.impact.concrete": [
+   "wpn.bullet.impact.concrete"
+  ],
+  "combat.impact.metal": [
+   "wpn.bullet.impact.metalsolid",
+   "wpn.bullet.impact.metalhollow"
+  ],
+  "combat.impact.wood": [
+   "wpn.bullet.impact.newood"
+  ],
+  "combat.impact.glass": [
+   "wpn.bullet.impact.glass"
+  ],
+  "ui.ok": [
+   "ui.menu.ok"
+  ],
+  "ui.cancel": [
+   "ui.menu.cancel"
+  ],
+  "ui.focus": [
+   "ui.menu.focus"
+  ],
+  "ui.next": [
+   "ui.menu.prevnext"
+  ],
+  "ui.tab": [
+   "ui.pipboy.tab"
+  ],
+  "ui.levelup": [
+   "ui.ui_levelup"
+  ],
+  "ui.xp": [
+   "ui.popup.popup_experienceup"
+  ],
+  "ui.quest.new": [
+   "ui.popup.popup_questnew"
+  ],
+  "ui.quest.update": [
+   "ui.popup.popup_questupdate"
+  ],
+  "ui.quest.done": [
+   "ui.popup.popup_questcomplete"
+  ],
+  "ui.message": [
+   "ui.popup.popup_messagewindow"
+  ],
+  "ui.map.marker": [
+   "ui.popup.popupmapmarkeradded"
+  ],
+  "ui.item.up": [
+   "ui.items.generic.up"
+  ],
+  "ui.item.down": [
+   "ui.items.generic_down"
+  ],
+  "ui.item.take": [
+   "ui.items.takeall"
+  ],
+  "ui.item.cloth.up": [
+   "ui.items.clothing.up"
+  ],
+  "ui.item.cloth.down": [
+   "ui.items.clothing.down"
+  ],
+  "ui.item.melee.up": [
+   "ui.items.melee_up"
+  ],
+  "ui.item.melee.down": [
+   "ui.items.melee_down"
+  ],
+  "ui.lockpick.move": [
+   "ui.lockpicking.pickmovement"
+  ],
+  "ui.lockpick.tension": [
+   "ui.lockpicking.picktension"
+  ],
+  "ui.lockpick.break": [
+   "ui.lockpicking.pickbreak"
+  ],
+  "ui.lockpick.unlock": [
+   "ui.lockpicking.unlock"
+  ],
+  "ui.lockpick.turn": [
+   "ui.lockpicking.cylinderturn"
+  ],
+  "ui.lockpick.squeak": [
+   "ui.lockpicking.cylindersqueak.*"
+  ],
+  "ui.hack.key": [
+   "ui.hacking.char.single"
+  ],
+  "ui.hack.good": [
+   "ui.hacking.passgood"
+  ],
+  "ui.hack.bad": [
+   "ui.hacking.passbad"
+  ],
+  "ui.repair": [
+   "ui.repairweapon"
+  ],
+  "ui.pipboy.on": [
+   "ui.pipboy.light_on"
+  ],
+  "ui.pipboy.off": [
+   "ui.pipboy.light_off"
+  ],
+  "ui.pipboy.open": [
+   "ui.pipboy.access_up"
+  ],
+  "ui.pipboy.close": [
+   "ui.pipboy.access_down"
+  ],
+  "ui.karma.up": [
+   "ui.ui_karma_up"
+  ],
+  "ui.karma.down": [
+   "ui.ui_karma_down"
+  ],
+  "ui.health.heartbeat": [
+   "ui.health.heartbeat.a_lp"
+  ],
+  "ui.radiation": [
+   "ui.pipboy.radiation.*"
+  ],
+  "ui.radio.static": [
+   "ui.radio.ui_radio_static_lp"
+  ],
+  "ui.radio.found": [
+   "ui.radio.ui_radio_signalfound"
+  ],
+  "ui.radio.lost": [
+   "ui.radio.ui_radio_signallost"
+  ],
+  "ui.vats.enter": [
+   "ui.vats.enter"
+  ],
+  "ui.vats.exit": [
+   "ui.vats.exit"
+  ],
+  "env.drip": [
+   "amb.drippuddle"
+  ],
+  "env.drip.cave": [
+   "amb.cave.drip"
+  ],
+  "env.arc": [
+   "amb.electricarc*"
+  ],
+  "env.steam": [
+   "amb.cistern.oneshots.steamrelease"
+  ],
+  "env.crumble": [
+   "amb.ceilingcrumble"
+  ],
+  "env.creak.metal": [
+   "amb.cistern.oneshots.metalcreak",
+   "amb.cistern.oneshots.metalcreakb",
+   "amb.rivetcitycreak.b"
+  ],
+  "env.metal.far": [
+   "amb.officebuilding.distantmetalhit",
+   "amb.vault.metalclangdistant"
+  ],
+  "env.rumble.far": [
+   "amb.officebuilding.distantmetalrumble"
+  ],
+  "env.hydraulic": [
+   "amb.vault.hydraulic"
+  ],
+  "env.knock": [
+   "amb.vault.knock"
+  ],
+  "env.debris": [
+   "amb.officebuilding.pebbledebris"
+  ],
+  "env.breaker": [
+   "amb.hoover.breakerflip"
+  ],
+  "env.elevator.bell": [
+   "amb.amb_elevatorbell"
+  ],
+  "env.vent.clang": [
+   "amb.vault.ventshaftmetal"
+  ],
+  "env.flies": [
+   "amb.officebuilding.flybuzz"
+  ],
+  "light.zap": [
+   "amb.electricarcsmall.a",
+   "amb.electricarcsmall.b"
+  ],
+  "machine.vending": [
+   "amb.amb_transformerlargevault_01_lp"
+  ],
+  "machine.computer": [
+   "amb.amb_computerrackvault_01_lp"
+  ],
+  "machine.furnace": [
+   "amb.amb_furnace_lp"
+  ],
+  "machine.fan": [
+   "amb.ambceilingfanlp"
+  ],
+  "amb.vent": [
+   "amb.airconditionervent.*_lp"
+  ],
+  "amb.pipes.water": [
+   "amb.pipeswater.*"
+  ],
+  "amb.steam": [
+   "amb.steamjet.*_lp"
+  ],
+  "amb.fluorescent": [
+   "amb.amb_light_fluorescent_01_lp"
+  ],
+  "amb.tone.pipe": [
+   "amb.roomtones.pipe"
+  ],
+  "amb.tone.metal": [
+   "amb.roomtones.intext.metal"
+  ],
+  "amb.tone.wood": [
+   "amb.roomtones.intext.wood"
+  ],
+  "amb.tone.wind": [
+   "amb.roomtones.mono.generic.wind"
+  ],
+  "amb.tone.cave": [
+   "amb.roomtones.cave"
+  ],
+  "amb.tone.vault": [
+   "amb.roomtones.vault"
+  ],
+  "amb.tone.utility": [
+   "amb.roomtones.metro.*utility*"
+  ],
+  "amb.tone.water": [
+   "amb.roomtones.water.*"
+  ],
+  "creature.growl": [
+   "orig.creature.hound.growl"
+  ],
+  "creature.hound": [
+   "orig.creature.hound.growl",
+   "orig.creature.hound.claws"
+  ],
+  "creature.hound.growl": [
+   "orig.creature.hound.growl"
+  ],
+  "creature.hound.claws": [
+   "orig.creature.hound.claws"
+  ],
+  "creature.skinstealer": [
+   "orig.creature.skinstealer.mimic"
+  ],
+  "creature.skinstealer.mimic": [
+   "orig.creature.skinstealer.mimic"
+  ],
+  "creature.smiler": [
+   "orig.creature.smiler.breath"
+  ],
+  "creature.smiler.breath": [
+   "orig.creature.smiler.breath"
+  ],
+  "creature.smiler.lunge": [
+   "orig.creature.smiler.lunge"
+  ],
+  "level.noclip": [
+   "orig.level.noclip.shimmer"
+  ],
+  "level.overhead": [
+   "orig.level.overhead.unknown"
+  ],
+  "amb.level0.hum": [
+   "orig.level.hum.fluorescent"
+  ],
+  "amb.utility.drone": [
+   "orig.level.utility.drone"
+  ],
+  "combat.explosion.big": [
+   "lib.gta.explosion.main_exp",
+   "lib.gta.explosion.main_grenade_explosion"
+  ],
+  "combat.explosion.rpg": [
+   "lib.gta.explosion.slo_mo_rpg_ex_expolde"
+  ],
+  "combat.explosion.debris": [
+   "lib.gta.explosion.debris",
+   "lib.gta.explosion.gravel_particle"
+  ],
+  "combat.explosion.dust": [
+   "lib.gta.explosion.dust"
+  ],
+  "fire.crackle": [
+   "lib.gta.explosion.fire_crackle",
+   "lib.gta.explosion.fire_tick"
+  ],
+  "fire.loop": [
+   "lib.gta.explosion.burn_loop",
+   "lib.gta.explosion.main_fire_loop"
+  ],
+  "fire.molotov.throw": [
+   "lib.gta.explosion.molotov_throw"
+  ],
+  "fire.molotov.burst": [
+   "lib.gta.explosion.molotov_woof_near"
+  ],
+  "fire.hiss": [
+   "lib.gta.explosion.hiss",
+   "lib.gta.explosion.pressure_escape"
+  ],
+  "electric.spark.big": [
+   "lib.gta.explosion.big_spark"
+  ],
+  "melee.fist": [
+   "lib.gta.melee.fist",
+   "lib.gta.melee.body_blow"
+  ],
+  "melee.kick": [
+   "lib.gta.melee.stomp_kick",
+   "lib.gta.melee.knee"
+  ],
+  "melee.headbutt": [
+   "lib.gta.melee.head_butt",
+   "lib.gta.melee.headbutt"
+  ],
+  "melee.bat.wood": [
+   "lib.gta.melee.wooden_bat",
+   "lib.gta.melee.wooden_bat_ped"
+  ],
+  "melee.bat.metal": [
+   "lib.gta.melee.aluminium_bat_reso"
+  ],
+  "melee.nightstick": [
+   "lib.gta.melee.night_stick"
+  ],
+  "melee.knife.slash": [
+   "lib.gta.melee.knife_slash",
+   "lib.gta.melee.knife_swipe"
+  ],
+  "melee.knife.stab": [
+   "lib.gta.melee.knife_stab"
+  ],
+  "melee.block": [
+   "lib.gta.melee.block"
+  ],
+  "melee.swipe": [
+   "lib.gta.melee.combat_swipe"
+  ],
+  "destruct.barrel": [
+   "lib.im2.objects.barrel_destruct"
+  ],
+  "destruct.crate": [
+   "lib.im2.objects.crate_destruct"
+  ],
+  "destruct.concrete": [
+   "lib.im2.objects.concrete_destruct"
+  ],
+  "destruct.light.fluorescent": [
+   "lib.im2.objects.flourescentlight_destruct"
+  ],
+  "destruct.light.bulb": [
+   "lib.im2.objects.lightbulb_destruct"
+  ],
+  "destruct.powerbox": [
+   "lib.im2.objects.powerbox_destruct"
+  ],
+  "destruct.pipes": [
+   "lib.im2.objects.pipes_destruct"
+  ],
+  "destruct.door.metal": [
+   "lib.im2.objects.doormetal_destruct"
+  ],
+  "destruct.wood": [
+   "lib.im2.objects.woodbeam_destruct",
+   "lib.im2.objects.shack_destruct"
+  ],
+  "destruct.fence": [
+   "lib.im2.objects.chainlinkfence_destruct",
+   "lib.im2.objects.electricfence_destruct"
+  ],
+  "destruct.dumpster": [
+   "lib.im2.objects.dumpster_destruct"
+  ],
+  "destruct.tank": [
+   "lib.im2.objects.tank_destruct",
+   "lib.im2.objects.oiltank_destruct"
+  ],
+  "door.bulkhead.close": [
+   "lib.im2.objects.door_bulkhead_close"
+  ],
+  "door.bulkhead.open": [
+   "lib.im2.objects.door_roxxon_vertical_open"
+  ],
+  "machine.drone.hover": [
+   "lib.im2.vehicles.aim_hoverdrone_hover_lp",
+   "lib.im2.weapons.jet_aim_lightdrone_hover_lp"
+  ],
+  "machine.helicopter.engine": [
+   "lib.im2.vehicles.russian_helicopter_engine"
+  ],
+  "machine.helicopter.blades": [
+   "lib.im2.vehicles.russian_helicopter_blades"
+  ],
+  "vehicle.tank.idle": [
+   "lib.im2.vehicles.russian_tank_idle_lp"
+  ],
+  "vehicle.tank.move": [
+   "lib.im2.vehicles.russian_tank_mvt_lp"
+  ],
+  "vehicle.tank.idle.damaged": [
+   "lib.im2.vehicles.russian_tank_idledamaged_l"
+  ],
+  "weapon.energy.charge": [
+   "lib.im2.weapons.wpn_im_energy_buildup_lp"
+  ],
+  "weapon.lightning": [
+   "lib.im2.weapons.wpn_cd_lightningbolts_fire*"
+  ],
+  "weapon.lightning.loop": [
+   "lib.im2.weapons.wpn_cd_lightningbolts_by_lp"
+  ],
+  "weapon.emp": [
+   "lib.im2.weapons.wpn_aim_turret_emp_fire"
+  ],
+  "weapon.laser.charge": [
+   "lib.im2.weapons.wpn_aim_turret_chargelaser_cha*"
+  ],
+  "weapon.laser.fire": [
+   "lib.im2.weapons.wpn_aim_turret_chargelaser_fir*"
+  ],
+  "weapon.bullet.by": [
+   "lib.im2.weapons.wpn_bullet_by"
+  ],
+  "weapon.flare.by": [
+   "lib.im2.weapons.wpn_flare_by"
+  ],
+  "weapon.shotgun.empty": [
+   "lib.im2.weapons.wpn_wm_shotgun_empty"
+  ],
+  "combat.grapple": [
+   "lib.im2.combat.cd_melee_grappleattempt"
+  ],
+  "combat.slam": [
+   "lib.im2.combat.wm_slam",
+   "lib.im2.combat.ultimo_stomp"
+  ],
+  "combat.whoosh.spin": [
+   "lib.im2.combat.im_whoosh_spin",
+   "lib.im2.combat.im_whoosh_single"
+  ]
+ },
+ "objects": {
+  "wooddoor": {
+   "door": "door.wood"
+  },
+  "steeldoor": {
+   "door": "door.metal"
+  },
+  "desk": {
+   "container": true
+  },
+  "backpack": {
+   "container": true
+  }
+ },
+ "ambience": {
+  "office": {
+   "layers": [
+    {
+     "id": "amb.level0.hum",
+     "gain": 0.35
+    },
+    {
+     "id": "amb.fluorescent",
+     "gain": 0.32
+    },
+    {
+     "id": "amb.hum.fluorescent",
+     "gain": 0.28
+    },
+    {
+     "id": "amb.vent",
+     "gain": 0.3
+    },
+    {
+     "id": "amb.tone.wood",
+     "gain": 0.4
+    }
+   ],
+   "randoms": [
+    {
+     "id": "env.drip",
+     "every": [
+      9,
+      25
+     ],
+     "gain": 0.3
+    },
+    {
+     "id": "env.metal.far",
+     "every": [
+      18,
+      50
+     ],
+     "gain": 0.18,
+     "far": true
+    },
+    {
+     "id": "env.crumble",
+     "every": [
+      40,
+      90
+     ],
+     "gain": 0.2,
+     "far": true
+    },
+    {
+     "id": "env.flies",
+     "every": [
+      30,
+      70
+     ],
+     "gain": 0.12
+    }
+   ]
+  },
+  "warehouse": {
+   "layers": [
+    {
+     "id": "amb.tone.wind",
+     "gain": 0.45
+    },
+    {
+     "id": "amb.vent",
+     "gain": 0.3
+    },
+    {
+     "id": "amb.hum.fluorescent.cool",
+     "gain": 0.22
+    }
+   ],
+   "randoms": [
+    {
+     "id": "env.creak.metal",
+     "every": [
+      14,
+      40
+     ],
+     "gain": 0.25,
+     "far": true
+    },
+    {
+     "id": "env.rumble.far",
+     "every": [
+      25,
+      60
+     ],
+     "gain": 0.25,
+     "far": true
+    },
+    {
+     "id": "env.debris",
+     "every": [
+      20,
+      50
+     ],
+     "gain": 0.2
+    },
+    {
+     "id": "level.overhead",
+     "every": [
+      30,
+      80
+     ],
+     "gain": 0.45,
+     "far": true
+    }
+   ]
+  },
+  "industrial": {
+   "layers": [
+    {
+     "id": "amb.utility.drone",
+     "gain": 0.35
+    },
+    {
+     "id": "amb.tone.pipe",
+     "gain": 0.5
+    },
+    {
+     "id": "amb.pipes.water",
+     "gain": 0.28
+    },
+    {
+     "id": "amb.steam",
+     "gain": 0.15
+    },
+    {
+     "id": "amb.hum.fluorescent.cool",
+     "gain": 0.18
+    }
+   ],
+   "randoms": [
+    {
+     "id": "env.drip",
+     "every": [
+      4,
+      12
+     ],
+     "gain": 0.4
+    },
+    {
+     "id": "light.zap",
+     "every": [
+      25,
+      70
+     ],
+     "gain": 0.25
+    },
+    {
+     "id": "env.hydraulic",
+     "every": [
+      20,
+      50
+     ],
+     "gain": 0.25,
+     "far": true
+    },
+    {
+     "id": "env.steam",
+     "every": [
+      20,
+      55
+     ],
+     "gain": 0.3,
+     "far": true
+    },
+    {
+     "id": "env.vent.clang",
+     "every": [
+      30,
+      80
+     ],
+     "gain": 0.25,
+     "far": true
+    }
+   ]
+  },
+  "default": {
+   "layers": [
+    {
+     "id": "amb.roomtone.damp",
+     "gain": 0.4
+    }
+   ],
+   "randoms": []
+  }
+ }
+}

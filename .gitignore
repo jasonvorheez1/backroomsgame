@@ -1,0 +1,5 @@
+.websim.json
+.websim-manifest.json
+.memory/
+audio/*.zip
+node_modules/

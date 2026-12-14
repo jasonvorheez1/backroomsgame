@@ -1,0 +1,5 @@
+// IndexedDB store for user-supplied model files (creator uploads / local imports). Persistent across sessions; never sent anywhere.
+const open = () => new Promise((res, rej) => { const r = indexedDB.open('characterworks', 1); r.onupgradeneeded = () => r.result.createObjectStore('blobs'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+export async function saveBlob(id, buf) { const db = await open(); return new Promise((res, rej) => { const t = db.transaction('blobs', 'readwrite'); t.objectStore('blobs').put(buf, id); t.oncomplete = () => res(id); t.onerror = () => rej(t.error); }); }
+export async function readBlob(id) { const db = await open(); return new Promise((res, rej) => { const r = db.transaction('blobs').objectStore('blobs').get(id); r.onsuccess = () => (r.result ? res(r.result) : rej(new Error('Stored model file is missing from this browser (IndexedDB).'))); r.onerror = () => rej(r.error); }); }
+export async function deleteBlob(id) { const db = await open(); return new Promise((res) => { const t = db.transaction('blobs', 'readwrite'); t.objectStore('blobs').delete(id); t.oncomplete = () => res(); }); }

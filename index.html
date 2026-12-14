@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Backrooms: Wanderer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="hud.css" />
+  <script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/", "three/examples/jsm/": "https://unpkg.com/three@0.170.0/examples/jsm/", "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.6.1/lib/three-vrm.module.min.js" } }</script>
+</head>
+<body>
+  <!-- Character creation -->
+  <section id="create" class="hidden">
+    <div class="create-box" id="cc-step1">
+      <div class="cc-top"><h1>Who are you?</h1><button id="cc-example">Generate example character</button></div>
+      <label class="field">Name <input id="cc-name" maxlength="24" placeholder="Wanderer" /></label>
+      <label class="stack">What are you? <span class="dim small">species, appearance, personality, anatomy — anything</span>
+        <textarea id="cc-desc" rows="3" placeholder="A retired vending-machine repair robot with one flickering eye and a fondness for jazz…"></textarea></label>
+      <div class="cc-row">
+        <label class="stack">Height (cm)<input id="cc-height" type="number" min="5" max="2000" value="172" /></label>
+        <label class="stack">Biology<select id="cc-bio"></select></label>
+        <label class="stack">How did you arrive?<select id="cc-origin"></select></label>
+      </div>
+      <label class="stack">Abilities &amp; limits <span class="dim small">what can you do, and what can't you?</span>
+        <textarea id="cc-abil" rows="2" placeholder="I can see in the dark and squeeze through vents, but loud noises overload my sensors."></textarea></label>
+      <div class="cc-ref"><label class="filebtn">Reference image (optional)<input id="cc-file" type="file" accept="image/*" hidden /></label><img id="cc-refimg" class="hidden" alt="" /><span id="cc-refstat" class="dim small"></span></div>
+      <h2>Rules</h2>
+      <div id="cc-rules" class="grid-choices"></div>
+      <h2>Background <span class="dim">what you were good at before</span></h2>
+      <div id="cc-occ" class="grid-choices"></div>
+      <h2>S.P.E.C.I.A.L. <span id="cc-points" class="dim"></span></h2>
+      <div id="cc-special"></div>
+      <h2>Traits <span class="dim">choose up to 2</span></h2>
+      <div id="cc-traits" class="grid-choices"></div>
+      <button id="cc-go" class="primary">Become this</button>
+    </div>
+    <div class="create-box hidden" id="cc-step2">
+      <h1 id="cc-p-title"></h1>
+      <div id="cc-profile"></div>
+      <div class="cc-row"><button id="cc-back">Edit</button><button id="cc-wake" class="primary">Wake up</button></div>
+    </div>
+  </section>
+
+  <!-- Game -->
+  <main id="game" class="hidden">
+    <div id="scene">
+      <canvas id="view"></canvas>
+      <canvas id="fx"></canvas>
+      <img id="selfview" alt="" />
+      <div id="selfnote" class="hidden"></div>
+      <div id="crosshair"></div>
+      <div id="prompt" class="hidden"></div>
+      <div id="compass"><div id="compass-strip"></div></div>
+      <div id="scene-top">
+        <div><div id="loc-level"></div><div id="loc-name"></div></div>
+        <div id="loc-meta"></div>
+      </div>
+      <div id="scene-bottom"><div id="others"></div><div id="keyhint">WASD move · mouse look · E use · G drop · C crouch · T do or say anything · L log · F2 test room</div></div>
+      <button id="toggle-side" title="Hide/show log (Tab)">&gt;</button>
+      <button id="field-photo" data-photo title="Save a field photograph">Photograph</button>
+    </div>
+    <div id="splitter"></div>
+
+    <aside id="side">
+      <div id="hud">
+        <div class="bar" id="b-hp"><span id="l-hp">HP</span><i><b></b></i><em></em></div>
+        <div class="bar" id="b-ap"><span>AP</span><i><b></b></i><em></em></div>
+        <div class="bar" id="b-th"><span id="l-th">Thirst</span><i><b></b></i><em></em></div>
+        <div class="bar" id="b-sa"><span id="l-sa">Sanity</span><i><b></b></i><em></em></div>
+      </div>
+      <div id="log"></div>
+      <div id="nearby"></div>
+      <form id="cmd">
+        <span>›</span><input id="cmd-in" autocomplete="off" placeholder="What do you do?" />
+      </form>
+      <nav id="menu">
+        <button data-panel="inv"><kbd>I</kbd>Inventory</button>
+        <button data-panel="char"><kbd>K</kbd>Character</button>
+        <button data-panel="map"><kbd>M</kbd>Map</button>
+        <button data-panel="journal"><kbd>J</kbd>Journal</button>
+        <button data-panel="lore"><kbd>B</kbd>Database</button>
+        <button id="rest-btn">Rest</button>
+        <button id="avatar-btn" title="Avatars (V)"><kbd>V</kbd>Avatars</button>
+        <button id="test-btn" title="Test room (F2)"><kbd>F2</kbd>Test</button>
+      </nav>
+    </aside>
+  </main>
+
+  <div id="popover" class="hidden"></div>
+
+  <!-- Generic panel -->
+  <div id="panel" class="overlay hidden">
+    <div class="panel-box">
+      <button class="x" data-close>✕</button>
+      <div id="panel-body"></div>
+    </div>
+  </div>
+
+  <!-- Dialogue -->
+  <div id="dialogue" class="overlay hidden">
+    <div class="dlg-box">
+      <img id="dlg-portrait" alt="" />
+      <div class="dlg-main">
+        <div class="dlg-head"><div><b id="dlg-name"></b> <span id="dlg-title" class="dim"></span></div><span id="dlg-disp"></span></div>
+        <div id="dlg-text"></div>
+        <div id="dlg-opts"></div>
+        <details id="dlg-lore"><summary>Ask about the Backrooms</summary><div id="dlg-topics"></div></details>
+        <form id="dlg-form"><input id="dlg-in" autocomplete="off" placeholder="Or say something of your own…" /></form>
+        <div class="dlg-foot"><button id="dlg-trade" class="hidden">Barter</button><button id="dlg-leave">Leave</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Combat -->
+  <div id="combat" class="overlay hidden">
+    <div class="cbt-box">
+      <div class="cbt-view"><img id="cbt-img" alt="" /><div id="cbt-smiler" class="hidden" aria-hidden="true"><i></i><i></i><b></b></div></div>
+      <div class="cbt-head"><div><b id="cbt-name"></b><div id="cbt-meta" class="dim"></div></div><div id="cbt-ap"></div></div>
+      <div class="dim small">Target with <span id="cbt-weapon"></span>:</div>
+      <div id="cbt-parts"></div>
+      <div id="cbt-log"></div>
+      <div class="cbt-actions">
+        <button data-act="defend">Defend</button>
+        <button data-act="items">Use item</button>
+        <button data-act="distract">Distract</button>
+        <button data-act="observe" id="cbt-observe">Observe</button>
+        <button data-photo>Photograph</button>
+        <button data-act="negotiate">Communicate</button>
+        <button data-act="escape">Escape</button>
+        <button data-act="end" class="primary">End turn</button>
+      </div>
+      <div id="cbt-items" class="hidden"></div>
+      <input id="cbt-say" autocomplete="off" placeholder="What do you say to it? (Communicate)" />
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
